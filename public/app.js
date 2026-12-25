@@ -44,7 +44,7 @@ async function loadInventory() {
             if (pickupText) {
                 pickupText.innerHTML = message;
             }
-        } // 👈 FIXED: Added this missing closing bracket to close the pickup template wrapper!
+        }
 
         // --- MASTER TOGGLE CONTROL (F6) ---
         if (!isOpen) {
@@ -137,7 +137,7 @@ function setupCartEventListeners() {
         const qtyInput = itemDiv.querySelector('.quantity-input');
         const max = parseInt(checkbox.dataset.stock);
 
-        // 👇 FIXED: If an item is sold out, skip tying dynamic click listeners to its buttons
+        // If an item is sold out, skip tying dynamic click listeners to its buttons
         if (max <= 0) return;
 
         itemDiv.querySelector('.qty-plus').onclick = () => {
@@ -283,7 +283,7 @@ orderForm.onsubmit = async (e) => {
                     if (shortage.available <= 0) {
                         // Add the gray-out CSS class dynamically
                         itemDiv.classList.add('sold-out-item');
-                        
+
                         // Disable input elements completely
                         if (qtyInput) {
                             qtyInput.disabled = true;
